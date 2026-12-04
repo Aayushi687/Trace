@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRACE — Intelligence in Every Comparison</title>
+
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Modern Typography: Inter, Manrope & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- First-Load Canvas Intro Overlay -->
+  <div id="traceIntroOverlay" class="trace-intro-overlay" role="presentation" aria-hidden="true">
+    <canvas id="traceIntroCanvas" class="trace-intro-canvas"></canvas>
+    <div id="traceIntroWordmark" class="trace-intro-wordmark" aria-hidden="true">TRACE</div>
+    <button type="button" id="traceIntroSkipBtn" class="trace-intro-skip" aria-label="Skip intro">Skip</button>
+  </div>
+
+  <!-- ======================================================================
+       1. PRESERVED LANDING PAGE
+       ====================================================================== -->
+  <div id="landingView" class="landing-view">
+    <header class="landing-header py-3">
+      <div class="container d-flex align-items-center justify-content-between gap-3">
+        <a href="#top" class="d-flex align-items-center gap-2 text-decoration-none" aria-label="TRACE Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="traceLogoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F6DBC0" />
+                  <stop offset="55%" stop-color="#935073" />
+                  <stop offset="100%" stop-color="#502D55" />
+                </linearGradient>
+              </defs>
+              <rect x="3" y="4" width="11" height="14" rx="2.5" stroke="url(#traceLogoGrad)" stroke-width="2" />
+              <rect x="10" y="6" width="11" height="14" rx="2.5" fill="url(#traceLogoGrad)" fill-opacity="0.24" stroke="url(#traceLogoGrad)" stroke-width="2" />
+              <path d="M13 11h5M13 14.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="d-flex flex-column lh-sm">
+            <span class="brand-name">TRACE</span>
+            <span class="brand-tag">Academic Integrity</span>
+          </span>
+        </a>
+
+        <nav class="d-none d-md-flex align-items-center gap-4" aria-label="Primary Navigation">
+          <a href="#featuresSection" class="landing-nav-link">Features</a>
+          <a href="#howItWorksSection" class="landing-nav-link">How It Works</a>
+          <a href="#aboutSection" class="landing-nav-link">About</a>
+        </nav>
+
+        <div class="d-flex align-items-center gap-2">
+          <button
+            type="button"
+            class="btn btn-trace-glass btn-sm px-2 py-2"
+            data-theme-toggle
+            aria-label="Toggle Light and Dark theme"
+            title="Switch Light / Dark Mode"
+          >
+            <span class="theme-icon-sun" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="theme-icon-moon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" id="landingSignInBtn" class="btn btn-trace-glass btn-sm px-3 py-2" data-open-auth="signin">
+            Sign In
+          </button>
+
+          <button type="button" class="btn btn-trace-primary btn-sm px-3 py-2" data-enter-workspace="dashboard">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section with Preserved 3D Orb, 2 Floating Cards & Staggered Reveal -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-12 col-lg-6">
+              <div class="trace-pill-badge mb-3 reveal-slide reveal-delay-1">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Designed for Professors &amp; Educators
+              </div>
+              <h1 class="hero-title mb-3 reveal-slide reveal-delay-2">Intelligence in Every Comparison.</h1>
+              <p class="lead trace-secondary mb-4 reveal-slide reveal-delay-3" style="max-width: 540px;">
+                Discover similarities across student assignments. Compare submissions, identify matching passages and give educators the clarity to review with confidence.
+              </p>
+              <div class="d-flex flex-wrap gap-3 reveal-slide reveal-delay-4">
+                <button type="button" class="btn btn-trace-primary btn-lg px-4" data-enter-workspace="dashboard">
+                  Get Started
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <a href="#howItWorksSection" class="btn btn-trace-glass btn-lg px-4">
+                  Explore How It Works
+                </a>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6 reveal-slide reveal-delay-3">
+              <div class="hero-visual-stage" aria-hidden="true">
+                <div class="lavender-aura"></div>
+
+                <div class="orb-scene">
+                  <div class="orb-ring orb-ring-outer"></div>
+                  <div class="orb-ring orb-ring-inner"></div>
+                  <div class="orb-sphere">
+                    <div class="orb-core-glow"></div>
+                    <div class="orb-mesh"></div>
+                    <div class="orb-doc-glyph">
+                      <div class="glyph-sheet glyph-sheet-back"></div>
+                      <div class="glyph-sheet glyph-sheet-front">
+                        <span class="glyph-line" style="width: 80%;"></span>
+                        <span class="glyph-line glyph-highlight" style="width: 90%;"></span>
+                        <span class="glyph-line" style="width: 65%;"></span>
+                        <span class="glyph-line glyph-highlight" style="width: 75%;"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating Card 1 -->
+                <div class="hero-float-card float-card-top">
+                  <div class="d-flex align-items-center justify-content-between mb-2">
+                    <span class="trace-pill-badge py-0 px-2 font-mono" style="font-size: 0.7rem;">Pair #1</span>
+                    <span class="fw-bold small">82.6% Match</span>
+                  </div>
+                  <div class="d-flex flex-column gap-1">
+                    <span class="snippet-bar"></span>
+                    <span class="snippet-bar is-matched"></span>
+                    <span class="snippet-bar is-matched" style="width: 72%;"></span>
+                  </div>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="hero-float-card float-card-bottom">
+                  <div class="float-mini-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="fw-bold small">Side-by-Side Trace</div>
+                    <div class="trace-muted" style="font-size: 0.74rem;">6 passages linked for review</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Asymmetric Split: How It Works -->
+      <section id="howItWorksSection" class="py-5">
+        <div class="container py-3">
+          <div class="row align-items-start g-4 g-lg-5">
+            <div class="col-12 col-lg-5">
+              <span class="section-kicker mb-2">How It Works</span>
+              <h2 class="h2 fw-bold mb-3">Three calm steps from submission folder to clarity.</h2>
+              <p class="trace-secondary mb-4">
+                Built so faculty can go from a folder of PDF, DOCX, or TXT files to verified side-by-side passage evidence in under a minute.
+              </p>
+              <button type="button" class="btn btn-trace-glass px-4" data-enter-workspace="upload">
+                Go to Upload Workspace &rarr;
+              </button>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="d-flex flex-column gap-3">
+                <article class="trace-step-row d-flex align-items-start gap-3">
+                  <span class="step-number-pill">01</span>
+                  <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <h3 class="h5 fw-bold mb-0">Upload submissions.</h3>
+                    </div>
+                    <p class="small trace-secondary mb-0">Drop PDF, DOCX, or TXT assignments locally in your browser. Empty, oversized, or unreadable files are automatically flagged before comparison.</p>
+                  </div>
+                </article>
+
+                <article class="trace-step-row d-flex align-items-start gap-3">
+                  <span class="step-number-pill">02</span>
+                  <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <h3 class="h5 fw-bold mb-0">Analyse similarities.</h3>
+                    </div>
+                    <p class="small trace-secondary mb-0">TRACE normalizes text, segments sentences, and computes TF-IDF cosine similarity across every unique document pair.</p>
+                  </div>
+                </article>
+
+                <article class="trace-step-row d-flex align-items-start gap-3">
+                  <span class="step-number-pill">03</span>
+                  <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <h3 class="h5 fw-bold mb-0">Review matching passages.</h3>
+                    </div>
+                    <p class="small trace-secondary mb-0">Inspect ranked pairs side-by-side and click any highlighted passage to jump straight to its matching counterpart.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Asymmetric 1+2 Split: Built for Faculty -->
+      <section id="featuresSection" class="py-5">
+        <div class="container py-3">
+          <div class="mb-4" style="max-width: 680px;">
+            <span class="section-kicker mb-2">Built for Faculty</span>
+            <h2 class="h2 fw-bold mb-2">Transparent evidence, never black-box verdicts.</h2>
+            <p class="trace-secondary mb-0">Similarity percentages are signals to guide human judgment — TRACE puts the actual passages side-by-side so professors decide with context.</p>
+          </div>
+
+          <div class="row g-4 align-items-stretch">
+            <div class="col-12 col-lg-6">
+              <article class="trace-featured-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="feature-icon-box mb-3">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="7" height="18" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="18" rx="1.5" />
+                      <path d="M10 9h4M10 15h4" />
+                    </svg>
+                  </div>
+                  <span class="trace-pill-badge mb-3">Core Educator Tool</span>
+                  <h3 class="h4 fw-bold mb-2">Linked Side-by-Side Review</h3>
+                  <p class="trace-secondary mb-4">
+                    Click any highlighted passage in the first document to scroll directly to its corresponding sentence in the second document, with numbered markers for calm, accurate review.
+                  </p>
+                </div>
+
+                <div class="trace-surface-2 p-3 small">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="font-mono fw-semibold">Submission A ↔ Submission B</span>
+                    <span class="trace-status-badge badge-tier-mod">Evidence Linked</span>
+                  </div>
+                  <div class="trace-muted">Synchronized passage navigation keeps context visible without switching tabs.</div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="d-flex flex-column gap-4 h-100">
+                <article class="trace-card trace-card-hover p-4 flex-grow-1 d-flex align-items-start gap-3">
+                  <div class="feature-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="h5 fw-bold mb-2">Smart Edge-Case Filtering</h3>
+                    <p class="small trace-secondary mb-0">Empty files, unreadable scans, and unsupported formats are flagged clearly before comparison so false alarms stay out of your results.</p>
+                  </div>
+                </article>
+
+                <article class="trace-card trace-card-hover p-4 flex-grow-1 d-flex align-items-start gap-3">
+                  <div class="feature-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                      <polyline points="17 21 17 13 7 13 7 21" />
+                      <polyline points="7 3 7 8 15 8" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="h5 fw-bold mb-2">Persistent Local Workspaces</h3>
+                    <p class="small trace-secondary mb-0">Uploaded documents, extracted text, and completed comparisons stay saved per account across page refreshes and sign-out cycles, with warm Dark &amp; Light themes.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="aboutSection" class="py-5">
+        <div class="container py-2">
+          <div class="trace-card p-4 p-md-5" style="border-color: var(--border-strong);">
+            <div class="row align-items-center g-4">
+              <div class="col-12 col-lg-8">
+                <span class="section-kicker mb-2">About TRACE</span>
+                <h2 class="h3 fw-bold mb-2">Designed for clarity across departments and technical comfort levels.</h2>
+                <p class="trace-secondary mb-0">
+                  TRACE pairs a calm, readable interface with transparent similarity evidence so professors remain in charge of every academic integrity review.
+                </p>
+              </div>
+              <div class="col-12 col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+                <button type="button" class="btn btn-trace-primary px-4 py-2" data-enter-workspace="dashboard">
+                  Open Professor Portal
+                </button>
+                <button type="button" class="btn btn-trace-glass px-3 py-2" data-open-auth="signup">
+                  Create Demo Account
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer py-4 mt-4">
+      <div class="container d-flex flex-wrap justify-content-between gap-2 small trace-muted">
+        <span><strong>TRACE</strong> — Intelligence in Every Comparison.</span>
+        <span>Similarity scores are indicators for human review, not automatic proof of plagiarism.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       2. REDESIGNED FUTURISTIC AUTHENTICATION EXPERIENCE
+       ====================================================================== -->
+  <div id="authView" class="auth-experience d-none">
+    <div class="auth-ambient-glow" aria-hidden="true"></div>
+    <div class="auth-grid-backdrop" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="auth-topbar py-3">
+      <div class="container d-flex align-items-center justify-content-between gap-3">
+        <a href="#top" class="d-flex align-items-center gap-2 text-decoration-none" data-return-landing>
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="11" height="14" rx="2.5" stroke="#935073" stroke-width="2" />
+              <rect x="10" y="6" width="11" height="14" rx="2.5" fill="#502D55" fill-opacity="0.34" stroke="#F6DBC0" stroke-width="2" />
+              <path d="M13 11h5M13 14.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="d-flex flex-column lh-sm">
+            <span class="brand-name">TRACE</span>
+            <span class="brand-tag">Educator Access</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-trace-glass btn-sm px-3" data-return-landing>
+            &larr; Back to Landing Page
+          </button>
+          <button
+            type="button"
+            class="btn btn-trace-glass btn-sm px-2 py-2"
+            data-theme-toggle
+            aria-label="Toggle Light and Dark theme"
+            title="Switch Light / Dark Mode"
+          >
+            <span class="theme-icon-sun" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="theme-icon-moon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Auth Stage -->
+    <main class="auth-stage container flex-grow-1 d-flex align-items-center py-4 py-lg-5">
+      <div class="row w-100 align-items-center justify-content-center g-4 g-lg-5">
+        <!-- Left Portal Info & Demo Credentials -->
+        <div class="col-12 col-lg-5 order-2 order-lg-1">
+          <div class="mb-3">
+            <span class="demo-badge-label mb-3">Demo Authentication Only</span>
+            <h2 class="h2 fw-bold mb-2">Professor Review Portal</h2>
+            <p class="trace-secondary mb-0">
+              Sign in to access your protected assignment dashboard, review similarity analyses, and manage preferences.
+            </p>
+          </div>
+
+          <div class="demo-cred-card p-4 mt-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <span class="fw-bold small">Demo Professor Accounts</span>
+              <div class="d-flex gap-2">
+                <button type="button" id="fillDemoCredsBtn" class="btn btn-trace-primary btn-sm px-2">
+                  Fill Account A
+                </button>
+                <button type="button" id="fillDemoCredsBBtn" class="btn btn-trace-glass btn-sm px-2">
+                  Fill Account B
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex flex-column gap-2 mb-3">
+              <div class="demo-cred-row">
+                <span class="trace-muted">Account A</span>
+                <code class="font-mono">professor@trace.demo</code>
+              </div>
+              <div class="demo-cred-row">
+                <span class="trace-muted">Account B</span>
+                <code class="font-mono">faculty.b@trace.demo</code>
+              </div>
+              <div class="demo-cred-row">
+                <span class="trace-muted">Demo Passcode</span>
+                <code class="font-mono">TraceDemo2026</code>
+              </div>
+            </div>
+
+            <p class="small trace-muted mb-0">
+              <strong>Prototype Disclaimer:</strong> Simulated local demo authentication using browser storage. Each account keeps its own isolated submissions and results.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Glassmorphism Auth Card -->
+        <div class="col-12 col-md-9 col-lg-6 order-1 order-lg-2">
+          <div class="auth-glass-card">
+            <div class="auth-card-accent-bar"></div>
+            <div class="p-4 p-sm-5">
+              <!-- Shared Feedback Banner -->
+              <div id="authAlertBanner" class="trace-alert d-none mb-4" role="alert"></div>
+
+              <!-- PANEL A: SIGN IN -->
+              <section id="auth-page-signin" class="auth-panel is-active" aria-label="Sign In">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="trace-pill-badge">TRACE Educator Sign In</span>
+                  <span class="small trace-muted font-mono">Demo Mode</span>
+                </div>
+
+                <h1 class="h3 fw-bold mb-1">Welcome back</h1>
+                <p class="small trace-muted mb-4">Enter your demo professor credentials to open your workspace.</p>
+
+                <form id="signInForm" novalidate>
+                  <div class="mb-3">
+                    <label for="signInEmail" class="form-label small fw-semibold">Academic Email</label>
+                    <div class="auth-input-shell">
+                      <span class="auth-input-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                          <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                      </span>
+                      <input
+                        id="signInEmail"
+                        type="email"
+                        class="form-control auth-field-input"
+                        placeholder="professor@trace.demo"
+                        autocomplete="username"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                      <label for="signInPassword" class="form-label small fw-semibold mb-0">Password</label>
+                      <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" data-auth-nav="forgot">
+                        Forgot password?
+                      </button>
+                    </div>
+                    <div class="auth-input-shell">
+                      <span class="auth-input-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      </span>
+                      <input
+                        id="signInPassword"
+                        type="password"
+                        class="form-control auth-field-input"
+                        placeholder="Enter demo passcode"
+                        autocomplete="current-password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="auth-pw-toggle"
+                        data-toggle-pw="signInPassword"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                      >
+                        <span class="pw-icon-show" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                        </span>
+                        <span class="pw-icon-hide" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-trace-primary btn-lg w-100 mb-3">
+                    Sign In
+                  </button>
+                </form>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top small" style="border-color: var(--border-subtle) !important;">
+                  <span class="trace-muted">
+                    New professor?
+                    <button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-decoration-none" data-auth-nav="signup">
+                      Create account
+                    </button>
+                  </span>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none trace-muted" data-return-landing>
+                    &larr; Back to landing page
+                  </button>
+                </div>
+              </section>
+
+              <!-- PANEL B: CREATE ACCOUNT -->
+              <section id="auth-page-signup" class="auth-panel" aria-label="Create Account">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="trace-pill-badge">New Prototype Account</span>
+                  <span class="small trace-muted font-mono">Demo Mode</span>
+                </div>
+
+                <h1 class="h3 fw-bold mb-1">Create educator account</h1>
+                <p class="small trace-muted mb-4">Register a simulated demo profile stored locally in your browser.</p>
+
+                <form id="signUpForm" novalidate>
+                  <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-6">
+                      <label for="signUpName" class="form-label small fw-semibold">Full Name</label>
+                      <div class="auth-input-shell">
+                        <span class="auth-input-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                          </svg>
+                        </span>
+                        <input id="signUpName" type="text" class="form-control auth-field-input" placeholder="Dr. Elena Vance" required />
+                      </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label for="signUpInstitution" class="form-label small fw-semibold">Department (Optional)</label>
+                      <div class="auth-input-shell">
+                        <span class="auth-input-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14" />
+                          </svg>
+                        </span>
+                        <input id="signUpInstitution" type="text" class="form-control auth-field-input" placeholder="Computer Science" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signUpEmail" class="form-label small fw-semibold">Demo Email</label>
+                    <div class="auth-input-shell">
+                      <span class="auth-input-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                          <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                      </span>
+                      <input id="signUpEmail" type="email" class="form-control auth-field-input" placeholder="elena.vance@university.edu" required />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signUpPassword" class="form-label small fw-semibold">Demo Passcode (Min 6 chars)</label>
+                    <div class="auth-input-shell">
+                      <span class="auth-input-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      </span>
+                      <input id="signUpPassword" type="password" class="form-control auth-field-input" placeholder="Create demo passcode" minlength="6" required />
+                      <button
+                        type="button"
+                        class="auth-pw-toggle"
+                        data-toggle-pw="signUpPassword"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                      >
+                        <span class="pw-icon-show" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                        </span>
+                        <span class="pw-icon-hide" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="signUpConfirm" class="form-label small fw-semibold">Confirm Demo Passcode</label>
+                    <div class="auth-input-shell">
+                      <span class="auth-input-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </span>
+                      <input id="signUpConfirm" type="password" class="form-control auth-field-input" placeholder="Repeat demo passcode" minlength="6" required />
+                      <button
+                        type="button"
+                        class="auth-pw-toggle"
+                        data-toggle-pw="signUpConfirm"
+                        aria-label="Show confirm password"
+                        aria-pressed="false"
+                      >
+                        <span class="pw-icon-show" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                        </span>
+                        <span class="pw-icon-hide" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-trace-primary btn-lg w-100 mb-3">
+                    Create Demo Account
+                  </button>
+                </form>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top small" style="border-color: var(--border-subtle) !important;">
+                  <span class="trace-muted">
+                    Already registered?
+                    <button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-decoration-none" data-auth-nav="signin">
+                      Sign in
+                    </button>
+                  </span>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none trace-muted" data-return-landing>
+                    &larr; Back to landing page
+                  </button>
+                </div>
+              </section>
+
+              <!-- PANEL C: FORGOT PASSWORD (DEMO RESET FLOW) -->
+              <section id="auth-page-forgot" class="auth-panel" aria-label="Forgot Password">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="trace-pill-badge">Demo Passcode Recovery</span>
+                  <span class="small trace-muted font-mono">Demo Mode</span>
+                </div>
+
+                <h1 class="h3 fw-bold mb-1">Forgot your passcode?</h1>
+                <p class="small trace-muted mb-4">Look up your prototype account to update its demo passcode locally (no email is sent).</p>
+
+                <form id="forgotForm" novalidate>
+                  <div class="mb-3">
+                    <label for="forgotEmail" class="form-label small fw-semibold">Demo Account Email</label>
+                    <div class="auth-input-shell">
+                      <span class="auth-input-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                          <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                      </span>
+                      <input id="forgotEmail" type="email" class="form-control auth-field-input" placeholder="professor@trace.demo" required />
+                    </div>
+                  </div>
+
+                  <div id="forgotResetFields" class="d-none">
+                    <div class="mb-3">
+                      <label for="forgotNewPassword" class="form-label small fw-semibold">New Demo Passcode (Min 6 chars)</label>
+                      <div class="auth-input-shell">
+                        <span class="auth-input-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                          </svg>
+                        </span>
+                        <input id="forgotNewPassword" type="password" class="form-control auth-field-input" placeholder="Enter new demo passcode" minlength="6" />
+                        <button
+                          type="button"
+                          class="auth-pw-toggle"
+                          data-toggle-pw="forgotNewPassword"
+                          aria-label="Show new passcode"
+                          aria-pressed="false"
+                        >
+                          <span class="pw-icon-show" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
+                          </span>
+                          <span class="pw-icon-hide" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                              <line x1="1" y1="1" x2="23" y2="23" />
+                            </svg>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="submit" id="forgotSubmitBtn" class="btn btn-trace-primary btn-lg w-100 mb-3">
+                    Verify Demo Account
+                  </button>
+                </form>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top small" style="border-color: var(--border-subtle) !important;">
+                  <button type="button" class="btn btn-link btn-sm p-0 fw-semibold text-decoration-none" data-auth-nav="signin">
+                    &larr; Back to Sign In
+                  </button>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none trace-muted" data-return-landing>
+                    Back to landing page
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       3. PROTECTED PROFESSOR WORKSPACE SHELL
+       ====================================================================== -->
+  <div id="workspaceShellView" class="trace-shell d-none">
+    <!-- Desktop Sidebar -->
+    <aside class="trace-sidebar d-none d-lg-flex" aria-label="Primary Sidebar">
+      <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
+        <button type="button" class="btn p-0 border-0 bg-transparent d-flex align-items-center gap-2 text-start" data-return-landing title="Return to Landing Page">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="11" height="14" rx="2.5" stroke="#935073" stroke-width="2" />
+              <rect x="10" y="6" width="11" height="14" rx="2.5" fill="#502D55" fill-opacity="0.34" stroke="#F6DBC0" stroke-width="2" />
+              <path d="M13 11h5M13 14.5h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="d-flex flex-column lh-sm">
+            <span class="brand-name">TRACE</span>
+            <span class="brand-tag">Educator Portal</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="d-flex flex-column gap-1 flex-grow-1">
+        <button type="button" class="sidebar-nav-btn is-active" data-page="dashboard">Dashboard</button>
+        <button type="button" class="sidebar-nav-btn" data-page="upload">Upload Submissions</button>
+        <button type="button" class="sidebar-nav-btn" data-page="results">Similarity Results</button>
+        <button type="button" class="sidebar-nav-btn" data-page="compare">Compare Documents</button>
+        <button type="button" class="sidebar-nav-btn" data-page="history">Analysis History</button>
+        <button type="button" class="sidebar-nav-btn" data-page="settings">Settings</button>
+      </nav>
+
+      <div class="trace-surface-2 p-3 mt-3">
+        <div class="d-flex align-items-center justify-content-between mb-1">
+          <span class="small fw-bold" id="sidebarUserName">Demo Professor</span>
+          <span class="demo-badge-label py-0 px-2" style="font-size: 0.65rem;">Demo</span>
+        </div>
+        <div class="small trace-muted font-mono text-truncate mb-3" id="sidebarUserEmail">professor@trace.demo</div>
+        <button type="button" class="btn btn-trace-glass btn-sm w-100" data-sign-out>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar (Bootstrap 5) -->
+    <div class="offcanvas offcanvas-start trace-sidebar-offcanvas d-lg-none" tabindex="-1" id="mobileSidebarOffcanvas" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom" style="border-color: var(--border-subtle) !important;">
+        <h2 class="offcanvas-title h6 fw-bold mb-0" id="mobileSidebarLabel">TRACE Navigation</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <nav class="d-flex flex-column gap-1">
+          <button type="button" class="sidebar-nav-btn is-active" data-page="dashboard" data-bs-dismiss="offcanvas">Dashboard</button>
+          <button type="button" class="sidebar-nav-btn" data-page="upload" data-bs-dismiss="offcanvas">Upload Submissions</button>
+          <button type="button" class="sidebar-nav-btn" data-page="results" data-bs-dismiss="offcanvas">Similarity Results</button>
+          <button type="button" class="sidebar-nav-btn" data-page="compare" data-bs-dismiss="offcanvas">Compare Documents</button>
+          <button type="button" class="sidebar-nav-btn" data-page="history" data-bs-dismiss="offcanvas">Analysis History</button>
+          <button type="button" class="sidebar-nav-btn" data-page="settings" data-bs-dismiss="offcanvas">Settings</button>
+        </nav>
+
+        <button type="button" class="btn btn-trace-glass btn-sm w-100 mt-3" data-sign-out data-bs-dismiss="offcanvas">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Column -->
+    <div class="trace-workspace-main">
+      <header class="trace-topbar px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-trace-glass btn-sm d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebarOffcanvas"
+            aria-controls="mobileSidebarOffcanvas"
+            aria-label="Open menu"
+          >
+            &#9776;
+          </button>
+          <span id="workspaceBreadcrumb" class="fw-semibold">Dashboard</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="user-chip">
+            <span id="topbarAvatar" class="user-avatar" aria-hidden="true">P</span>
+            <span id="topbarUserName">Demo Professor</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-trace-glass btn-sm px-2 py-2"
+            data-theme-toggle
+            aria-label="Toggle Light and Dark theme"
+            title="Switch Light / Dark Mode"
+          >
+            <span class="theme-icon-sun" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </span>
+            <span class="theme-icon-moon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" class="btn btn-trace-glass btn-sm px-3" data-sign-out>
+            Sign Out
+          </button>
+        </div>
+      </header>
+
+      <main class="container-fluid p-3 p-md-4" style="max-width: 1320px;">
+        <!-- Page 4: Dashboard -->
+        <section id="workspace-page-dashboard" class="trace-page-view is-active" aria-label="Dashboard">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div>
+              <h1 id="dashboardGreeting" class="h3 fw-bold mb-1">Welcome back, Professor!</h1>
+              <p class="trace-muted mb-0">Statistics below reflect actual uploaded documents and computed comparisons.</p>
+            </div>
+            <button type="button" class="btn btn-trace-primary" data-page="upload">
+              Upload Submissions
+            </button>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="trace-card trace-card-hover p-3 h-100">
+                <div class="small fw-semibold trace-muted mb-2">Total Submissions</div>
+                <div id="kpiTotalSubmissions" class="h2 fw-bold mb-1">0</div>
+                <div id="kpiSubmissionsMeta" class="small trace-muted">No files uploaded yet</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="trace-card trace-card-hover p-3 h-100">
+                <div class="small fw-semibold trace-muted mb-2">Total Pairs Compared</div>
+                <div id="kpiPairsCompared" class="h2 fw-bold mb-1">0</div>
+                <div id="kpiPairsMeta" class="small trace-muted">Requires at least 2 valid files</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="trace-card trace-card-hover p-3 h-100">
+                <div class="small fw-semibold trace-muted mb-2">Pairs Requiring Review</div>
+                <div id="kpiPairsReview" class="h2 fw-bold mb-1">0</div>
+                <div id="kpiReviewMeta" class="small trace-muted">Moderate (&ge;30%) &amp; High (&ge;60%)</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="trace-card trace-card-hover p-3 h-100">
+                <div class="small fw-semibold trace-muted mb-2">Unreadable / Flagged Files</div>
+                <div id="kpiAttentionFiles" class="h2 fw-bold mb-1">0</div>
+                <div id="kpiAttentionMeta" class="small trace-muted">Empty, unsupported, or failed</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-5">
+              <div class="trace-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h2 class="h6 fw-bold mb-1">Similarity Distribution</h2>
+                    <p class="small trace-muted mb-0">Calculated from actual pairwise cosine scores</p>
+                  </div>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-page="results">View All</button>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-4">
+                  <div class="trace-donut-wrap">
+                    <svg id="dashboardDonutSvg" viewBox="0 0 200 200" class="trace-donut-svg" role="img" aria-label="Similarity distribution chart"></svg>
+                    <div class="trace-donut-center">
+                      <span id="donutTotalValue" class="h4 fw-bold mb-0">0</span>
+                      <span class="small trace-muted" style="font-size: 0.72rem;">Pairs</span>
+                    </div>
+                  </div>
+                  <div id="dashboardDonutLegend" class="flex-grow-1 d-flex flex-column gap-2" style="min-width: 170px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="trace-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h2 class="h6 fw-bold mb-1">Ranked Similarity Pairs</h2>
+                    <p class="small trace-muted mb-0">Highest similarity pairs first — click any pair to inspect passages</p>
+                  </div>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-page="results">Full Table</button>
+                </div>
+                <div id="dashboardRankedPairs" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-lg-7">
+              <div class="trace-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h2 class="h6 fw-bold mb-1">Recent Analyses</h2>
+                    <p class="small trace-muted mb-0">Saved comparisons for your account — restored automatically on login</p>
+                  </div>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-page="history">History</button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table trace-table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Batch</th>
+                        <th>Docs</th>
+                        <th>Pairs</th>
+                        <th>Review</th>
+                        <th>Date</th>
+                        <th class="text-end">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboardRecentBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+              <div class="trace-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h2 class="h6 fw-bold mb-1">Saved Submissions</h2>
+                    <p class="small trace-muted mb-0">Previous documents stored locally in IndexedDB</p>
+                  </div>
+                  <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" data-page="upload">Manage</button>
+                </div>
+                <div id="dashboardSavedDocsList" class="d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 5: Upload Submissions -->
+        <section id="workspace-page-upload" class="trace-page-view" aria-label="Upload Submissions">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div>
+              <h1 class="h3 fw-bold mb-1">Upload Submissions</h1>
+              <p class="trace-muted mb-0">All files are read and extracted locally in your browser — nothing is uploaded externally.</p>
+            </div>
+            <button type="button" id="clearAllFilesBtn" class="btn btn-trace-glass btn-sm px-3" disabled>
+              Clear All Files
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12 col-lg-5">
+              <div class="trace-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div id="uploadDropZone" class="trace-drop-zone" tabindex="0" role="button" aria-label="Drop PDF, DOCX, or TXT files here or browse">
+                  <input
+                    id="uploadFileInput"
+                    type="file"
+                    multiple
+                    accept=".pdf,.docx,.txt"
+                    class="visually-hidden"
+                  />
+                  <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-4" style="width: 56px; height: 56px; background: var(--gradient-brand); color: #fff;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <h2 class="h5 fw-bold mb-2">Drag &amp; drop student assignments</h2>
+                  <p class="small trace-muted mb-3">
+                    Supported formats: <strong>PDF</strong>, <strong>DOCX</strong>, and <strong>TXT</strong>. Maximum file size: <strong>10 MB</strong> per file.
+                  </p>
+                  <button type="button" id="browseFilesBtn" class="btn btn-trace-primary px-4">
+                    Browse Files
+                  </button>
+                </div>
+
+                <div id="extractionStatusBox" class="trace-surface-2 p-3 mt-3 d-none">
+                  <div class="d-flex justify-content-between small fw-semibold mb-1">
+                    <span id="extractionStatusText">Extracting document text...</span>
+                    <span id="extractionProgressPct" class="font-mono">0%</span>
+                  </div>
+                  <div class="progress" style="height: 7px;">
+                    <div id="extractionProgressBar" class="progress-bar" style="width: 0%; background: var(--gradient-brand);"></div>
+                  </div>
+                </div>
+
+                <div id="uploadNoticeBox" class="trace-alert trace-alert-info mt-3 d-none" role="status"></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="trace-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div>
+                    <h2 class="h6 fw-bold mb-0">Uploaded Documents (<span id="uploadedFilesCount">0</span>)</h2>
+                    <div id="uploadedValidationSummary" class="small trace-muted">Select at least 2 valid PDF, DOCX, or TXT files.</div>
+                  </div>
+                </div>
+
+                <div id="uploadedFilesList" class="d-flex flex-column gap-2 flex-grow-1 mb-3" style="max-height: 390px; overflow-y: auto;"></div>
+
+                <div class="pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color: var(--border-subtle) !important;">
+                  <span id="analyseReadinessNote" class="small trace-muted">At least 2 valid documents required before comparison.</span>
+                  <button type="button" id="runAnalysisBtn" class="btn btn-trace-primary px-4" disabled>
+                    Analyse Submissions &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 5B: 6-Stage Analysis Progress -->
+        <section id="workspace-page-analysis" class="trace-page-view" aria-label="Analysis Progress">
+          <div class="mx-auto" style="max-width: 760px;">
+            <div class="trace-glass-card p-4 p-md-5 text-center">
+              <span id="analysisStagePill" class="trace-pill-badge mb-3">Processing Locally in Browser</span>
+              <h1 id="analysisMainHeading" class="h3 fw-bold mb-2">Analysing Uploaded Submissions</h1>
+              <p id="analysisMainSubtext" class="small trace-muted mb-4">
+                Executing text normalization, sentence segmentation, TF-IDF weighting, and cosine similarity.
+              </p>
+
+              <div class="text-start mb-4">
+                <div class="d-flex justify-content-between small fw-semibold mb-2">
+                  <span id="analysisLiveDetail">Initializing...</span>
+                  <span id="analysisLivePercent" class="font-mono">0%</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                  <div id="analysisLiveBar" class="progress-bar" style="width: 0%; background: var(--gradient-brand);"></div>
+                </div>
+              </div>
+
+              <ol id="analysisStagesList" class="list-unstyled text-start d-flex flex-column gap-2 mb-0">
+                <li class="trace-stage-item" data-stage="0">
+                  <span class="trace-stage-num">1</span>
+                  <div>
+                    <div class="fw-semibold small">Reading documents.</div>
+                    <div id="stageInfo0" class="small trace-muted">Waiting...</div>
+                  </div>
+                </li>
+                <li class="trace-stage-item" data-stage="1">
+                  <span class="trace-stage-num">2</span>
+                  <div>
+                    <div class="fw-semibold small">Extracting text.</div>
+                    <div id="stageInfo1" class="small trace-muted">Waiting...</div>
+                  </div>
+                </li>
+                <li class="trace-stage-item" data-stage="2">
+                  <span class="trace-stage-num">3</span>
+                  <div>
+                    <div class="fw-semibold small">Preparing text.</div>
+                    <div id="stageInfo2" class="small trace-muted">Waiting...</div>
+                  </div>
+                </li>
+                <li class="trace-stage-item" data-stage="3">
+                  <span class="trace-stage-num">4</span>
+                  <div>
+                    <div class="fw-semibold small">Comparing document pairs.</div>
+                    <div id="stageInfo3" class="small trace-muted">Waiting...</div>
+                  </div>
+                </li>
+                <li class="trace-stage-item" data-stage="4">
+                  <span class="trace-stage-num">5</span>
+                  <div>
+                    <div class="fw-semibold small">Identifying matching passages.</div>
+                    <div id="stageInfo4" class="small trace-muted">Waiting...</div>
+                  </div>
+                </li>
+                <li class="trace-stage-item" data-stage="5">
+                  <span class="trace-stage-num">6</span>
+                  <div>
+                    <div class="fw-semibold small">Preparing results.</div>
+                    <div id="stageInfo5" class="small trace-muted">Waiting...</div>
+                  </div>
+                </li>
+              </ol>
+
+              <div id="analysisDoneActions" class="d-none mt-4 d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" class="btn btn-trace-primary px-4" data-page="results">
+                  View Similarity Results
+                </button>
+                <button type="button" class="btn btn-trace-glass px-4" data-page="dashboard">
+                  Return to Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 6: Similarity Results -->
+        <section id="workspace-page-results" class="trace-page-view" aria-label="Similarity Results">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+            <div>
+              <h1 class="h3 fw-bold mb-1">Similarity Results</h1>
+              <p class="trace-muted mb-0">Document pairs ranked from highest to lowest TF-IDF cosine similarity.</p>
+            </div>
+          </div>
+
+          <div class="trace-alert trace-alert-info mb-3" role="note">
+            <strong>Academic Review Guidance:</strong> Similarity percentages are indicators for professor review based on shared vocabulary and matching sentences—they do not automatically prove plagiarism.
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div class="d-flex flex-wrap gap-2" role="tablist" aria-label="Similarity Category Filters">
+              <button type="button" class="btn btn-sm trace-filter-btn is-active" data-result-filter="all">
+                All (<span id="resCountAll">0</span>)
+              </button>
+              <button type="button" class="btn btn-sm trace-filter-btn" data-result-filter="high">
+                High &ge;60% (<span id="resCountHigh">0</span>)
+              </button>
+              <button type="button" class="btn btn-sm trace-filter-btn" data-result-filter="moderate">
+                Moderate 30–59% (<span id="resCountMod">0</span>)
+              </button>
+              <button type="button" class="btn btn-sm trace-filter-btn" data-result-filter="low">
+                Low &lt;30% (<span id="resCountLow">0</span>)
+              </button>
+            </div>
+
+            <div style="min-width: 240px;">
+              <input id="resultsSearchInput" type="search" class="form-control form-control-sm trace-input" placeholder="Filter by filename..." aria-label="Filter by filename" />
+            </div>
+          </div>
+
+          <div class="trace-card p-3 p-md-4">
+            <div class="table-responsive">
+              <table class="table trace-table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th style="width: 70px;">Rank</th>
+                    <th>Document A</th>
+                    <th>Document B</th>
+                    <th style="min-width: 190px;">Similarity %</th>
+                    <th>Category</th>
+                    <th>Matching Passages</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody"></tbody>
+              </table>
+            </div>
+            <div id="resultsEmptyNotice" class="text-center py-4 small trace-muted">
+              Upload at least 2 valid documents and click Analyse Submissions to compute results.
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 7: Compare Documents -->
+        <section id="workspace-page-compare" class="trace-page-view" aria-label="Compare Documents">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+            <div>
+              <h1 class="h3 fw-bold mb-1">Compare Documents</h1>
+              <p class="trace-muted mb-0">Inspect matching sentences and passages side by side. Click any highlighted passage to jump to its counterpart.</p>
+            </div>
+            <div style="min-width: 280px;">
+              <label for="comparePairSelect" class="visually-hidden">Select Document Pair</label>
+              <select id="comparePairSelect" class="form-select form-select-sm trace-input"></select>
+            </div>
+          </div>
+
+          <div class="trace-card p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <span id="compareScoreBadge" class="trace-status-badge badge-tier-low">0.0%</span>
+              <div>
+                <div id="comparePairTitle" class="fw-bold small">No pair selected</div>
+                <div id="comparePairMeta" class="small trace-muted">0 matching passages</div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" id="prevPassageBtn" class="btn btn-trace-glass btn-sm" disabled>&larr; Prev Passage</button>
+              <span id="passageCounterLabel" class="font-mono small px-2">0 / 0</span>
+              <button type="button" id="nextPassageBtn" class="btn btn-trace-glass btn-sm" disabled>Next Passage &rarr;</button>
+            </div>
+          </div>
+
+          <div id="passageJumpPills" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-lg-6">
+              <div class="trace-card overflow-hidden h-100 d-flex flex-column">
+                <div class="trace-surface-2 rounded-0 border-0 border-bottom px-3 py-2 d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="small trace-muted" style="font-size: 0.7rem;">FIRST SUBMISSION</div>
+                    <div id="compareDocAName" class="fw-bold font-mono small">—</div>
+                  </div>
+                  <span id="compareDocAWords" class="trace-pill-badge font-mono py-0 px-2">0 words</span>
+                </div>
+                <div id="compareDocABody" class="trace-doc-pane border-0 rounded-0 p-3 flex-grow-1"></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="trace-card overflow-hidden h-100 d-flex flex-column">
+                <div class="trace-surface-2 rounded-0 border-0 border-bottom px-3 py-2 d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="small trace-muted" style="font-size: 0.7rem;">SECOND SUBMISSION</div>
+                    <div id="compareDocBName" class="fw-bold font-mono small">—</div>
+                  </div>
+                  <span id="compareDocBWords" class="trace-pill-badge font-mono py-0 px-2">0 words</span>
+                </div>
+                <div id="compareDocBBody" class="trace-doc-pane border-0 rounded-0 p-3 flex-grow-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="trace-card p-3">
+            <h2 class="h6 fw-bold mb-2">Matching Passage Excerpts</h2>
+            <div id="compareExcerptsList" class="d-flex flex-column gap-2 small trace-muted">
+              No matching passages to display.
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 8: Analysis History -->
+        <section id="workspace-page-history" class="trace-page-view" aria-label="Analysis History">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div>
+              <h1 class="h3 fw-bold mb-1">Analysis History</h1>
+              <p class="trace-muted mb-0">Persisted analysis records for your active demo professor account.</p>
+            </div>
+          </div>
+
+          <div class="trace-card p-3 p-md-4">
+            <div class="table-responsive">
+              <table class="table trace-table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Batch Label</th>
+                    <th>Valid Docs</th>
+                    <th>Pairs Compared</th>
+                    <th>Requiring Review</th>
+                    <th>Top Similarity</th>
+                    <th>Completed At</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 9: Settings -->
+        <section id="workspace-page-settings" class="trace-page-view" aria-label="Settings">
+          <div class="mb-4">
+            <h1 class="h3 fw-bold mb-1">Settings</h1>
+            <p class="trace-muted mb-0">Manage your demo educator profile, theme, and saved workspace data.</p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-lg-6">
+              <div class="trace-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <h2 class="h6 fw-bold mb-0">Active Demo Profile</h2>
+                  <span class="demo-badge-label">Demo Session</span>
+                </div>
+                <p class="small trace-muted mb-3">Signed in locally using browser storage (prototype only).</p>
+                <div class="trace-surface-2 p-3 mb-3 small">
+                  <div><strong>Account ID:</strong> <code id="settingsUserId">—</code></div>
+                  <div><strong>Name:</strong> <span id="settingsUserName">—</span></div>
+                  <div><strong>Email:</strong> <span id="settingsUserEmail" class="font-mono">—</span></div>
+                  <div><strong>Department:</strong> <span id="settingsUserDept">—</span></div>
+                </div>
+                <button type="button" class="btn btn-trace-glass btn-sm" data-sign-out>
+                  Sign Out of Demo Session
+                </button>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="trace-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <h2 class="h6 fw-bold mb-1">Appearance</h2>
+                  <p class="small trace-muted mb-3">Theme preference persists locally in your browser.</p>
+                  <div class="d-flex gap-2 mb-4">
+                    <button type="button" class="btn btn-trace-glass btn-sm" data-set-theme="light">Light Mode</button>
+                    <button type="button" class="btn btn-trace-glass btn-sm" data-set-theme="dark">Dark Mode</button>
+                  </div>
+                </div>
+
+                <div class="trace-alert trace-alert-error d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div>
+                    <div class="fw-bold small">Clear Account Workspace Data</div>
+                    <div class="small">Deletes all saved files, extracted text, and analysis results for this account only.</div>
+                  </div>
+                  <button
+                    type="button"
+                    id="openClearAccountModalBtn"
+                    class="btn btn-danger btn-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#clearAccountDataModal"
+                  >
+                    Clear All My Data
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal: Clear Current Account Data -->
+  <div class="modal fade" id="clearAccountDataModal" tabindex="-1" aria-labelledby="clearAccountDataLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content trace-card">
+        <div class="modal-header border-bottom" style="border-color: var(--border-subtle) !important;">
+          <h2 class="modal-title h6 fw-bold mb-0" id="clearAccountDataLabel">Clear All Saved Data for This Account?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small trace-secondary">
+          This will permanently remove all uploaded submissions, extracted text, comparison results, and analysis history associated with <strong id="clearModalAccountEmail">this account</strong>. Other demo accounts will not be affected.
+        </div>
+        <div class="modal-footer border-top" style="border-color: var(--border-subtle) !important;">
+          <button type="button" class="btn btn-trace-glass btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="confirmClearAccountDataBtn" class="btn btn-danger btn-sm" data-bs-dismiss="modal">
+            Yes, Delete All My Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="trace-toast" role="status" aria-live="polite"></div>
+
+  <!-- Lily — Built-in Rule-Based TRACE Helper -->
+  <div class="lily-widget" aria-label="TRACE Product Guide">
+    <aside
+      id="lilyHelperDrawer"
+      class="lily-drawer d-none"
+      role="dialog"
+      aria-labelledby="lilyDrawerTitle"
+      aria-hidden="true"
+    >
+      <header class="lily-header d-flex align-items-center justify-content-between gap-2 px-3 py-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="lily-avatar" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.6-2.5 2-2.5 3.5" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </span>
+          <div class="lh-sm">
+            <div id="lilyDrawerTitle" class="fw-bold small">Lily · TRACE Helper</div>
+            <div class="lily-subtitle">Built-in Product Guide (Rule-Based)</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="lilyHelperCloseBtn"
+          class="btn btn-trace-glass btn-sm px-2 py-0"
+          aria-label="Close Lily helper"
+        >
+          &times;
+        </button>
+      </header>
+
+      <div id="lilyMessages" class="lily-messages" aria-live="polite"></div>
+
+      <div id="lilyChipsContainer" class="lily-chips px-3 py-2">
+        <button type="button" class="lily-chip-btn" data-lily-question="How does scoring work?">
+          How does scoring work?
+        </button>
+        <button type="button" class="lily-chip-btn" data-lily-question="Why are some files skipped?">
+          Why are some files skipped?
+        </button>
+        <button type="button" class="lily-chip-btn" data-lily-question="How do I review passages?">
+          How do I review passages?
+        </button>
+        <button type="button" class="lily-chip-btn" data-lily-question="Switch Dark / Light mode">
+          Switch Dark / Light mode
+        </button>
+      </div>
+
+      <form id="lilyChatForm" class="lily-input-row px-3 py-2" novalidate>
+        <label for="lilyChatInput" class="visually-hidden">Ask Lily about TRACE</label>
+        <input
+          id="lilyChatInput"
+          type="text"
+          class="form-control form-control-sm trace-input"
+          placeholder="Ask about uploads, scores, history..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-trace-primary btn-sm px-3">Send</button>
+      </form>
+    </aside>
+
+    <button
+      type="button"
+      id="lilyHelperToggleBtn"
+      class="btn btn-trace-primary lily-launcher"
+      aria-expanded="false"
+      aria-controls="lilyHelperDrawer"
+      title="Ask Lily — TRACE Guide"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span>Ask Lily</span>
+    </button>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle via CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <!-- Browser Document Extraction Libraries (PDF.js & Mammoth.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <!-- Modular Storage, Extraction & Similarity Engine + Main Entry Point -->
+  <script src="js/storage-service.js"></script>
+  <script src="js/file-extractor.js"></script>
+  <script src="js/similarity-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
